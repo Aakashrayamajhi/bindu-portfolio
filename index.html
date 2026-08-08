@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GAUTAM BINDU | ガウタム ビンドゥ — Portfolio</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600;700;900&family=Noto+Sans+JP:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#161E27;
+    --washi:#F4EEDF;
+    --washi-2:#ECE3CE;
+    --indigo:#28455F;
+    --indigo-2:#3C6284;
+    --crimson:#AE3F35;
+    --gold:#C6982F;
+    --line: rgba(22,30,39,0.14);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background-color:var(--washi);
+    color:var(--ink);
+    font-family:'Noto Sans JP', sans-serif;
+  }
+  .font-display{font-family:'Noto Serif JP', serif;}
+  .font-mono{font-family:'JetBrains Mono', monospace;}
+
+  .washi-texture{
+    background-image:
+      radial-gradient(circle at 20% 20%, rgba(22,30,39,0.035) 0, transparent 45%),
+      radial-gradient(circle at 80% 60%, rgba(22,30,39,0.03) 0, transparent 40%),
+      repeating-linear-gradient(115deg, rgba(22,30,39,0.015) 0px, rgba(22,30,39,0.015) 1px, transparent 1px, transparent 3px);
+  }
+
+  .seal{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    border:2.5px solid var(--crimson);
+    color:var(--crimson);
+    border-radius:6px;
+    font-family:'Noto Serif JP', serif;
+    transform:rotate(-4deg);
+    box-shadow: 0 0 0 1px rgba(174,63,53,0.15) inset;
+  }
+
+  .rule{
+    height:1px;
+    background:linear-gradient(90deg, var(--line), transparent);
+  }
+
+  .rule-full{
+    height:1px;
+    background:var(--line);
+  }
+
+  .step-card{
+    position:relative;
+    background:var(--washi);
+    border:1.5px solid var(--line);
+  }
+  .step-card::before{
+    content:"";
+    position:absolute;
+    left:-1px; top:-1px; bottom:-1px;
+    width:4px;
+  }
+
+  .fade-up{
+    opacity:0;
+    transform:translateY(18px);
+    animation:fadeUp .8s cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  @keyframes fadeUp{ to{opacity:1; transform:translateY(0);} }
+
+  ::selection{ background: var(--gold); color:var(--ink); }
+
+  .nav-link{
+    position:relative;
+  }
+  .nav-link::after{
+    content:"";
+    position:absolute; left:0; bottom:-4px;
+    width:0%; height:1.5px; background:var(--crimson);
+    transition:width .25s ease;
+  }
+  .nav-link:hover::after{ width:100%; }
+
+  @media (prefers-reduced-motion: reduce){
+    .fade-up{ animation:none; opacity:1; transform:none; }
+    html{ scroll-behavior:auto; }
+  }
+
+  .ladder-rung{
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .ladder-rung:hover{
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px -10px rgba(22,30,39,0.35);
+  }
+
+  .vert-jp{
+    writing-mode: vertical-rl;
+    letter-spacing:0.28em;
+  }
+</style>
+</head>
+<body class="washi-texture">
+
+<!-- ===== NAV ===== -->
+<header class="fixed top-0 inset-x-0 z-50 backdrop-blur bg-[#F4EEDF]/85 border-b" style="border-color:var(--line);">
+  <div class="max-w-6xl mx-auto px-6 md:px-10 h-16 flex items-center justify-between">
+    <a href="#top" class="font-display font-bold tracking-wide text-[15px]" style="color:var(--ink);">
+      ガウタム<span style="color:var(--crimson);">・</span>ビンドゥ
+    </a>
+    <nav class="hidden md:flex items-center gap-8 font-mono text-[11px] tracking-widest uppercase" style="color:var(--indigo);">
+      <a href="#profile" class="nav-link">Profile</a>
+      <a href="#education" class="nav-link">学歴</a>
+      <a href="#work" class="nav-link">職歴</a>
+      <a href="#qualifications" class="nav-link">資格</a>
+      <a href="#voice" class="nav-link">自己PR</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section id="top" class="relative pt-32 pb-24 md:pt-44 md:pb-32 overflow-hidden">
+  <div class="max-w-6xl mx-auto px-6 md:px-10 grid md:grid-cols-12 gap-10 items-end">
+
+    <div class="md:col-span-8 fade-up">
+      <p class="font-mono text-[11px] tracking-[0.3em] uppercase mb-5" style="color:var(--crimson);">
+        履歴書 &nbsp;·&nbsp; Rirekisho &nbsp;·&nbsp; Portfolio 2026
+      </p>
+      <h1 class="font-display font-black leading-[0.98] text-[15vw] md:text-[6.2vw] tracking-tight" style="color:var(--ink);">
+        GAUTAM<br>BINDU
+      </h1>
+      <p class="font-display text-2xl md:text-3xl mt-4" style="color:var(--indigo);">ガウタム&nbsp;ビンドゥ</p>
+
+      <div class="rule w-40 my-8"></div>
+
+      <p class="max-w-lg text-[15px] leading-8" style="color:var(--ink);">
+        ネパール・パルパ出身。宮崎情報ビジネス専門学校で国際ビジネスを学ぶ留学生。
+        コンビニと食品工場での接客・現場経験を積みながら、日本語能力試験の合格を重ねています。
+        <span class="font-medium" style="color:var(--crimson);">「いつも笑顔でいること」</span>を強みに、
+        2027年の卒業に向けて歩んでいます。
+      </p>
+    </div>
+
+    <div class="md:col-span-4 flex md:justify-end fade-up" style="animation-delay:.15s;">
+      <div class="relative">
+        <div class="w-40 h-52 md:w-48 md:h-60 rounded-sm border-2 flex items-center justify-center font-display text-5xl font-bold"
+             style="border-color:var(--ink); background:var(--washi-2); color:var(--indigo);">
+          GB
+        </div>
+        <div class="seal w-16 h-16 text-xs font-bold absolute -bottom-6 -left-6 bg-[#F4EEDF]">
+          合格<br>努力
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-6xl mx-auto px-6 md:px-10 mt-16 grid grid-cols-2 md:grid-cols-4 gap-6 fade-up" style="animation-delay:.25s;">
+    <div class="border-t pt-3" style="border-color:var(--line);">
+      <p class="font-mono text-[10px] uppercase tracking-widest" style="color:var(--indigo-2);">生年月日</p>
+      <p class="font-medium mt-1">2004年4月29日（21歳）</p>
+    </div>
+    <div class="border-t pt-3" style="border-color:var(--line);">
+      <p class="font-mono text-[10px] uppercase tracking-widest" style="color:var(--indigo-2);">国籍</p>
+      <p class="font-medium mt-1">ネパール</p>
+    </div>
+    <div class="border-t pt-3" style="border-color:var(--line);">
+      <p class="font-mono text-[10px] uppercase tracking-widest" style="color:var(--indigo-2);">在籍</p>
+      <p class="font-medium mt-1">国際ビジネスコース</p>
+    </div>
+    <div class="border-t pt-3" style="border-color:var(--line);">
+      <p class="font-mono text-[10px] uppercase tracking-widest" style="color:var(--indigo-2);">卒業見込</p>
+      <p class="font-medium mt-1">2027年3月</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROFILE ===== -->
+<section id="profile" class="max-w-6xl mx-auto px-6 md:px-10 py-20 border-t" style="border-color:var(--line);">
+  <div class="grid md:grid-cols-12 gap-10">
+    <div class="md:col-span-4">
+      <p class="font-mono text-[11px] tracking-[0.3em] uppercase mb-2" style="color:var(--crimson);">01</p>
+      <h2 class="font-display text-3xl font-bold" style="color:var(--ink);">基本情報</h2>
+      <p class="text-sm mt-3 leading-6" style="color:var(--indigo);">Profile &nbsp;/&nbsp; Contact</p>
+    </div>
+    <div class="md:col-span-8 space-y-5">
+      <div class="grid sm:grid-cols-[140px_1fr] gap-2 sm:gap-6 py-3 border-b" style="border-color:var(--line);">
+        <span class="font-mono text-xs uppercase tracking-wider self-start pt-1" style="color:var(--indigo-2);">現住所</span>
+        <span class="text-[15px]">〒880-0801　宮崎県宮崎市恒久1丁目13番地　ビルコーポ宮崎7-202号</span>
+      </div>
+      <div class="grid sm:grid-cols-[140px_1fr] gap-2 sm:gap-6 py-3 border-b" style="border-color:var(--line);">
+        <span class="font-mono text-xs uppercase tracking-wider self-start pt-1" style="color:var(--indigo-2);">電話</span>
+        <span class="text-[15px] font-mono">090-1210-5127</span>
+      </div>
+      <div class="grid sm:grid-cols-[140px_1fr] gap-2 sm:gap-6 py-3 border-b" style="border-color:var(--line);">
+        <span class="font-mono text-xs uppercase tracking-wider self-start pt-1" style="color:var(--indigo-2);">E-mail</span>
+        <span class="text-[15px] font-mono">gautambindu2059@gmail.com</span>
+      </div>
+      <div class="grid sm:grid-cols-[140px_1fr] gap-2 sm:gap-6 py-3 border-b" style="border-color:var(--line);">
+        <span class="font-mono text-xs uppercase tracking-wider self-start pt-1" style="color:var(--indigo-2);">連絡先</span>
+        <span class="text-[15px]">宮崎情報ビジネス専門学校　院生（松本）　/　0985-83-3377</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EDUCATION ===== -->
+<section id="education" class="max-w-6xl mx-auto px-6 md:px-10 py-20 border-t" style="border-color:var(--line);">
+  <div class="grid md:grid-cols-12 gap-10">
+    <div class="md:col-span-4">
+      <p class="font-mono text-[11px] tracking-[0.3em] uppercase mb-2" style="color:var(--crimson);">02</p>
+      <h2 class="font-display text-3xl font-bold" style="color:var(--ink);">学歴</h2>
+      <p class="text-sm mt-3 leading-6" style="color:var(--indigo);">Education</p>
+    </div>
+
+    <div class="md:col-span-8">
+      <ol class="relative border-l pl-8" style="border-color:var(--line);">
+
+        <li class="mb-10 relative">
+          <span class="absolute -left-[41px] top-1 w-3.5 h-3.5 rounded-full" style="background:var(--indigo);"></span>
+          <p class="font-mono text-xs" style="color:var(--indigo-2);">2022年6月</p>
+          <p class="font-display font-semibold text-lg mt-1">Shree Ram Tulasi Secondary School</p>
+          <p class="text-sm" style="color:var(--ink);">Rampur Palpa　高校卒業</p>
+        </li>
+
+        <li class="mb-10 relative">
+          <span class="absolute -left-[41px] top-1 w-3.5 h-3.5 rounded-full" style="background:var(--indigo);"></span>
+          <p class="font-mono text-xs" style="color:var(--indigo-2);">2023年4月</p>
+          <p class="font-display font-semibold text-lg mt-1">宮崎情報ビジネス医療専門学校</p>
+          <p class="text-sm" style="color:var(--ink);">日本語科　入学</p>
+        </li>
+
+        <li class="mb-10 relative">
+          <span class="absolute -left-[41px] top-1 w-3.5 h-3.5 rounded-full" style="background:var(--indigo);"></span>
+          <p class="font-mono text-xs" style="color:var(--indigo-2);">2025年3月</p>
+          <p class="font-display font-semibold text-lg mt-1">宮崎情報ビジネス医療専門学校</p>
+          <p class="text-sm" style="color:var(--ink);">日本語科　卒業</p>
+        </li>
+
+        <li class="mb-10 relative">
+          <span class="absolute -left-[41px] top-1 w-3.5 h-3.5 rounded-full" style="background:var(--crimson);"></span>
+          <p class="font-mono text-xs" style="color:var(--crimson);">2025年4月</p>
+          <p class="font-display font-semibold text-lg mt-1">宮崎情報ビジネス専門学校</p>
+          <p class="text-sm" style="color:var(--ink);">国際ビジネスコース　入学</p>
+        </li>
+
+        <li class="relative">
+          <span class="absolute -left-[41px] top-1 w-3.5 h-3.5 rounded-full border-2" style="border-color:var(--crimson); background:var(--washi);"></span>
+          <p class="font-mono text-xs" style="color:var(--crimson);">2027年3月（見込）</p>
+          <p class="font-display font-semibold text-lg mt-1">宮崎情報ビジネス専門学校</p>
+          <p class="text-sm" style="color:var(--ink);">国際ビジネスコース　卒業見込</p>
+        </li>
+
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WORK HISTORY ===== -->
+<section id="work" class="max-w-6xl mx-auto px-6 md:px-10 py-20 border-t" style="border-color:var(--line);">
+  <div class="grid md:grid-cols-12 gap-10">
+    <div class="md:col-span-4">
+      <p class="font-mono text-[11px] tracking-[0.3em] uppercase mb-2" style="color:var(--crimson);">03</p>
+      <h2 class="font-display text-3xl font-bold" style="color:var(--ink);">職歴</h2>
+      <p class="text-sm mt-3 leading-6" style="color:var(--indigo);">Work Experience</p>
+    </div>
+
+    <div class="md:col-span-8 grid sm:grid-cols-2 gap-5">
+      <div class="step-card p-6">
+        <p class="font-mono text-xs" style="color:var(--indigo-2);">2023年5月〜</p>
+        <p class="font-display font-semibold mt-2 text-[17px]">プライムデリカ株式会社</p>
+        <p class="text-sm mt-1" style="color:var(--ink);">宮崎工場　アルバイト勤務開始</p>
+      </div>
+      <div class="step-card p-6">
+        <p class="font-mono text-xs" style="color:var(--indigo-2);">2023年9月〜</p>
+        <p class="font-display font-semibold mt-2 text-[17px]">ファミリーマート</p>
+        <p class="text-sm mt-1" style="color:var(--ink);">宮崎港南店　アルバイト勤務開始</p>
+      </div>
+      <div class="step-card p-6">
+        <p class="font-mono text-xs" style="color:var(--indigo-2);">2025年10月〜</p>
+        <p class="font-display font-semibold mt-2 text-[17px]">ローソン</p>
+        <p class="text-sm mt-1" style="color:var(--ink);">宮崎韓国町店　アルバイト勤務開始</p>
+      </div>
+      <div class="step-card p-6" style="border-color:var(--crimson);">
+        <p class="font-mono text-xs" style="color:var(--crimson);">2026年6月〜</p>
+        <p class="font-display font-semibold mt-2 text-[17px]">セブンイレブン・ジャパン</p>
+        <p class="text-sm mt-1" style="color:var(--ink);">村町店　アルバイト勤務開始</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== QUALIFICATIONS ===== -->
+<section id="qualifications" class="max-w-6xl mx-auto px-6 md:px-10 py-20 border-t" style="border-color:var(--line);">
+  <div class="grid md:grid-cols-12 gap-10">
+    <div class="md:col-span-4">
+      <p class="font-mono text-[11px] tracking-[0.3em] uppercase mb-2" style="color:var(--crimson);">04</p>
+      <h2 class="font-display text-3xl font-bold" style="color:var(--ink);">資格・免許</h2>
+      <p class="text-sm mt-3 leading-6" style="color:var(--indigo);">Qualifications</p>
+    </div>
+
+    <div class="md:col-span-8">
+      <!-- JLPT ladder: the real sequence of the resume -->
+      <p class="font-mono text-[11px] uppercase tracking-widest mb-4" style="color:var(--indigo-2);">日本語能力試験（JLPT）の歩み</p>
+      <div class="grid grid-cols-4 gap-3 md:gap-4 mb-14">
+
+        <div class="ladder-rung rounded-sm p-4 md:p-5 text-center" style="background:var(--indigo); color:var(--washi);">
+          <p class="font-display font-black text-2xl md:text-3xl">N4</p>
+          <p class="font-mono text-[10px] mt-2 opacity-80">2023.01</p>
+          <p class="text-xs mt-1">合格</p>
+        </div>
+        <div class="ladder-rung rounded-sm p-4 md:p-5 text-center mt-4" style="background:var(--indigo); color:var(--washi);">
+          <p class="font-display font-black text-2xl md:text-3xl">N3</p>
+          <p class="font-mono text-[10px] mt-2 opacity-80">2024.08</p>
+          <p class="text-xs mt-1">合格</p>
+        </div>
+        <div class="ladder-rung rounded-sm p-4 md:p-5 text-center mt-8" style="background:var(--crimson); color:var(--washi);">
+          <p class="font-display font-black text-2xl md:text-3xl">N2</p>
+          <p class="font-mono text-[10px] mt-2 opacity-80">2025.08</p>
+          <p class="text-xs mt-1">合格</p>
+        </div>
+        <div class="ladder-rung rounded-sm p-4 md:p-5 text-center mt-12 border-2 border-dashed" style="border-color:var(--crimson); color:var(--crimson);">
+          <p class="font-display font-black text-2xl md:text-3xl">N1</p>
+          <p class="font-mono text-[10px] mt-2 opacity-80">2025.12</p>
+          <p class="text-xs mt-1">受験予定</p>
+        </div>
+      </div>
+
+      <p class="font-mono text-[11px] uppercase tracking-widest mb-4" style="color:var(--indigo-2);">その他の資格</p>
+      <div class="space-y-0">
+        <div class="flex items-center justify-between py-3 border-b" style="border-color:var(--line);">
+          <span class="text-sm">グローバル人材ビジネス実務検定　4級</span>
+          <span class="font-mono text-xs shrink-0 ml-4" style="color:var(--indigo-2);">2026.02　合格</span>
+        </div>
+        <div class="flex items-center justify-between py-3 border-b" style="border-color:var(--line);">
+          <span class="text-sm">情報処理技能検定　4級</span>
+          <span class="font-mono text-xs shrink-0 ml-4" style="color:var(--indigo-2);">2026.06　合格</span>
+        </div>
+        <div class="flex items-center justify-between py-3 border-b" style="border-color:var(--line);">
+          <span class="text-sm">情報処理技能検定試験　◯級</span>
+          <span class="font-mono text-xs shrink-0 ml-4" style="color:var(--crimson);">2026.07　受験予定</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== VOICE: 志望動機 & 自己PR ===== -->
+<section id="voice" class="py-24" style="background:var(--ink); color:var(--washi);">
+  <div class="max-w-6xl mx-auto px-6 md:px-10 grid md:grid-cols-2 gap-14">
+
+    <div>
+      <p class="font-mono text-[11px] tracking-[0.3em] uppercase mb-4" style="color:var(--gold);">志望動機</p>
+      <p class="font-display text-xl md:text-2xl leading-relaxed">
+        日本の企業文化やチームワークに強く惹かれ、いつか日本の企業で働きたいと考えるようになりました。
+      </p>
+      <p class="text-sm leading-8 mt-6 opacity-80">
+        留学を通して日本語の資格を重ね、現場での接客経験を積みながら、国際的なキャリアに活かせる力を育ててきました。
+        働くことで多くの人と関わり、日本での経験を土台に、これからも成長を続けていきたいと考えています。
+      </p>
+    </div>
+
+    <div class="md:border-l md:pl-14" style="border-color:rgba(244,238,223,0.15);">
+      <p class="font-mono text-[11px] tracking-[0.3em] uppercase mb-4" style="color:var(--gold);">自己PR</p>
+      <p class="font-display text-xl md:text-2xl leading-relaxed">
+        私の強みは、「いつも笑顔でいること」です。
+      </p>
+      <p class="text-sm leading-8 mt-6 opacity-80">
+        アルバイト先でもその姿勢が評価され、店長から「一緒にいると元気をもらえる」「いつもありがとう」と
+        言っていただきました。この経験から得た接客力とチームワークの感覚に磨きをかけ、
+        貴社でも明るく前向きな姿勢で貢献していきたいと考えております。
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact" class="max-w-6xl mx-auto px-6 md:px-10 py-24">
+  <div class="grid md:grid-cols-12 gap-10 items-start">
+    <div class="md:col-span-5">
+      <p class="font-mono text-[11px] tracking-[0.3em] uppercase mb-2" style="color:var(--crimson);">05</p>
+      <h2 class="font-display text-3xl md:text-4xl font-bold leading-tight" style="color:var(--ink);">
+        ご連絡は<br>お気軽に
+      </h2>
+      <p class="text-sm mt-4 leading-7" style="color:var(--indigo);">
+        面接・お仕事のご相談など、いつでもご連絡ください。
+      </p>
+    </div>
+
+    <div class="md:col-span-7 space-y-4">
+      <a href="mailto:gautambindu2059@gmail.com" class="flex items-center justify-between border p-5 hover:bg-white/40 transition-colors" style="border-color:var(--line);">
+        <span class="font-mono text-xs uppercase tracking-widest" style="color:var(--indigo-2);">E-mail</span>
+        <span class="font-medium">gautambindu2059@gmail.com</span>
+      </a>
+      <div class="flex items-center justify-between border p-5" style="border-color:var(--line);">
+        <span class="font-mono text-xs uppercase tracking-widest" style="color:var(--indigo-2);">Tel</span>
+        <span class="font-medium font-mono">090-1210-5127</span>
+      </div>
+      <div class="flex items-center justify-between border p-5" style="border-color:var(--line);">
+        <span class="font-mono text-xs uppercase tracking-widest" style="color:var(--indigo-2);">Address</span>
+        <span class="font-medium text-right text-sm">宮崎県宮崎市恒久1丁目13番地<br>ビルコーポ宮崎7-202号</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="border-t py-8" style="border-color:var(--line);">
+  <div class="max-w-6xl mx-auto px-6 md:px-10 flex flex-col sm:flex-row justify-between gap-2 font-mono text-[11px] uppercase tracking-widest" style="color:var(--indigo-2);">
+    <span>© 2026 Gautam Bindu</span>
+    <span>宮崎情報ビジネス専門学校 / 国際ビジネスコース</span>
+  </div>
+</footer>
+
+</body>
+</html>
